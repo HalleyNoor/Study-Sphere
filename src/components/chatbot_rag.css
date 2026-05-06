@@ -1,0 +1,164 @@
+
+/* ── Collapsible Notes Dropdown (RAG Mode - SKY BLUE THEME) ── */
+.rag-notes-dropdown {
+  margin: 0;
+  background: #f0f9ff; /* Sky blue tint for the base */
+  border-bottom: 2px solid #2563eb;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.notes-dropdown-header {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  background: #2563eb; /* Royal Blue Header as requested */
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.notes-dropdown-header:hover {
+  background: #1d4ed8; /* Darker blue on hover */
+}
+
+.notes-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.notes-icon {
+  font-size: 1.1rem;
+}
+
+.notes-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.selection-badge {
+  font-size: 0.65rem;
+  background: #10b981;
+  color: white;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  margin-right: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dropdown-arrow {
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+.notes-dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  background: #e0f2fe; /* Bright Sky Blue Content Area */
+  transition: max-height 0.3s ease-out, padding 0.3s ease;
+  padding: 0;
+}
+
+.rag-notes-dropdown.is-open .notes-dropdown-content {
+  max-height: 350px;
+  padding: 0.8rem;
+  overflow-y: auto;
+  border-top: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.dropdown-notes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.dropdown-note-item {
+  display: block;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+  background: #ffffff; /* White cards on sky blue */
+  border: 1px solid #bae6fd;
+  transition: all 0.2s ease;
+}
+
+.dropdown-note-item:hover {
+  background: #f8fafc;
+  border-color: #38bdf8;
+  transform: translateX(4px);
+}
+
+.dropdown-note-item.selected {
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.note-radio-hidden {
+  display: none;
+}
+
+.note-item-layout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.note-radio-visual {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dropdown-note-item.selected .note-radio-visual {
+  border-color: #2563eb;
+}
+
+.dropdown-note-item.selected .note-radio-visual::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+.note-text-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.note-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.note-meta {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.dropdown-loading, .no-notes-found {
+  font-size: 0.85rem;
+  color: #475569;
+  padding: 2rem;
+  text-align: center;
+}

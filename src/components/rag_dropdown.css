@@ -1,0 +1,152 @@
+
+/* ── Collapsible Notes Dropdown (RAG) ────────────────────────────────────── */
+.rag-notes-dropdown {
+  margin: 0 1rem 0.5rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(79, 70, 229, 0.4);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.notes-dropdown-header {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.notes-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.notes-icon {
+  font-size: 1.1rem;
+}
+
+.notes-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.notes-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.selection-badge {
+  font-size: 0.65rem;
+  background: #10b981;
+  color: white;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.dropdown-arrow {
+  font-size: 0.7rem;
+  color: #ffffff;
+  opacity: 0.8;
+}
+
+.notes-dropdown-content {
+  max-height: 250px;
+  overflow-y: auto;
+  background: #0f172a;
+  border-top: 1px solid rgba(79, 70, 229, 0.3);
+  padding: 0.5rem;
+}
+
+.dropdown-notes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+.dropdown-note-item {
+  display: block;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.dropdown-note-item:hover {
+  background: rgba(79, 70, 229, 0.15);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+.dropdown-note-item.selected {
+  background: rgba(79, 70, 229, 0.2);
+  border-color: #4f46e5;
+}
+
+.note-radio-hidden {
+  display: none;
+}
+
+.note-item-layout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.note-radio-visual {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #4b5563;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dropdown-note-item.selected .note-radio-visual {
+  border-color: #4f46e5;
+}
+
+.dropdown-note-item.selected .note-radio-visual::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: #4f46e5;
+  border-radius: 50%;
+}
+
+.note-text-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.note-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.note-meta {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.dropdown-loading, .no-notes-found {
+  font-size: 0.8rem;
+  color: #6b7280;
+  padding: 1rem;
+  text-align: center;
+}
