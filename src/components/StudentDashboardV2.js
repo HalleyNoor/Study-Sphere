@@ -30,7 +30,7 @@ const StudentDashboardV2 = () => {
     password: '',
   });
 
-  const [platformStats, setPlatformStats] = useState({
+  const [, setPlatformStats] = useState({
     questions: 0,
     papers: 0,
     videos: 46,
